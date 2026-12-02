@@ -25,39 +25,11 @@
             'butterfly-rose': '#f472b6',
             'butterfly-purple': '#7e22ce',
             'butterfly-violet': '#9333ea',
-            'garden-gold': '#d97706',
           },
           fontFamily: {
             pacifico: ['Pacifico', 'cursive'],
             fredoka: ['Fredoka', 'sans-serif'],
             quicksand: ['Quicksand', 'sans-serif'],
-          },
-          animation: {
-            'float': 'float 5s ease-in-out infinite',
-            'float-slow': 'float 8s ease-in-out infinite',
-            'wing-beat': 'wingBeat 1.25s ease-in-out infinite',
-            'drift-left': 'driftLeft 25s linear infinite',
-            'drift-right': 'driftRight 29s linear infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-              '50%': { transform: 'translateY(-14px) rotate(3deg)' },
-            },
-            wingBeat: {
-              '0%, 100%': { transform: 'scaleX(1) rotate(0deg)' },
-              '50%': { transform: 'scaleX(0.8) rotate(-3.5deg)' },
-            },
-            driftLeft: {
-              '0%': { transform: 'translateX(108vw) translateY(0px)' },
-              '50%': { transform: 'translateX(50vw) translateY(-20px)' },
-              '100%': { transform: 'translateX(-25vw) translateY(10px)' },
-            },
-            driftRight: {
-              '0%': { transform: 'translateX(-25vw) translateY(0px)' },
-              '50%': { transform: 'translateX(50vw) translateY(20px)' },
-              '100%': { transform: 'translateX(108vw) translateY(-10px)' },
-            }
           }
         }
       }
@@ -67,52 +39,34 @@
   <style>
     body {
       font-family: 'Quicksand', sans-serif;
-      /* Soft watercolor blush pink, rose, and violet wash */
-      background-color: #fdf6fa;
+      background-color: #fff8fb;
       background-image:
-        radial-gradient(circle at 8% 12%, rgba(236, 72, 153, 0.28) 0%, transparent 40%),
-        radial-gradient(circle at 92% 16%, rgba(147, 51, 234, 0.26) 0%, transparent 42%),
-        radial-gradient(circle at 16% 86%, rgba(192, 38, 211, 0.22) 0%, transparent 44%),
-        radial-gradient(circle at 88% 88%, rgba(126, 34, 206, 0.22) 0%, transparent 42%),
-        linear-gradient(160deg, #fff9fc 0%, #fce7f3 42%, #f3e8ff 78%, #fae8ff 100%);
+        radial-gradient(circle at 10% 12%, rgba(244, 114, 182, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 90% 16%, rgba(168, 85, 247, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 15% 88%, rgba(232, 121, 249, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 88% 86%, rgba(192, 38, 211, 0.20) 0%, transparent 42%),
+        linear-gradient(165deg, #fffafc 0%, #fdf2f8 45%, #f5efff 100%);
       color: #3b1d4a;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Soft Floating Blossoms & Sparkles */
-    .petals-container {
+    /* Full-screen painted watercolor butterflies & blossoms canvas */
+    #butterflyCanvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 1;
-      overflow: hidden;
-    }
-
-    .petal {
-      position: absolute;
-      bottom: -50px;
-      font-size: 1.15rem;
-      opacity: 0.55;
-      animation: riseAndFlutter 13s infinite linear;
-    }
-
-    @keyframes riseAndFlutter {
-      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.55; }
-      85% { opacity: 0.55; }
-      100% { transform: translateY(-110vh) rotate(300deg); opacity: 0; }
     }
 
     /* Crisp Invitation Glass Card */
     .glass-card {
-      background: rgba(255, 255, 255, 0.87);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(219, 39, 119, 0.24);
+      border: 1.5px solid rgba(219, 39, 119, 0.22);
       box-shadow: 0 12px 32px rgba(107, 33, 168, 0.09);
     }
 
@@ -134,60 +88,8 @@
 </head>
 <body class="relative text-[#3b1d4a] antialiased selection:bg-pink-500 selection:text-white">
 
-  <!-- Reusable Detailed Pink & Violet Butterfly SVG Symbol -->
-  <svg class="hidden" aria-hidden="true">
-    <defs>
-      <linearGradient id="wingPinkViolet" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#f472b6" />
-        <stop offset="50%" stop-color="#db2777" />
-        <stop offset="100%" stop-color="#7e22ce" />
-      </linearGradient>
-      <linearGradient id="lowerWingVioletPink" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#c084fc" />
-        <stop offset="55%" stop-color="#9333ea" />
-        <stop offset="100%" stop-color="#581c87" />
-      </linearGradient>
-    </defs>
-
-    <g id="realisticButterflyShape">
-      <!-- Soft Violet Shadow -->
-      <ellipse cx="60" cy="65" rx="40" ry="23" fill="rgba(107, 33, 168, 0.14)" />
-
-      <!-- Left Wings -->
-      <path d="M58 52 C41 19, 8 16, 10 44 C11 59, 34 63, 56 58 Z" fill="url(#wingPinkViolet)" stroke="#24083b" stroke-width="2.6" stroke-linejoin="round" />
-      <path d="M56 58 C32 60, 16 75, 27 92 C36 104, 52 85, 58 64 Z" fill="url(#lowerWingVioletPink)" stroke="#24083b" stroke-width="2.6" stroke-linejoin="round" />
-
-      <!-- Right Wings -->
-      <path d="M62 52 C79 19, 112 16, 110 44 C109 59, 86 63, 64 58 Z" fill="url(#wingPinkViolet)" stroke="#24083b" stroke-width="2.6" stroke-linejoin="round" />
-      <path d="M64 58 C88 60, 104 75, 93 92 C84 104, 68 85, 62 64 Z" fill="url(#lowerWingVioletPink)" stroke="#24083b" stroke-width="2.6" stroke-linejoin="round" />
-
-      <!-- Wing Veins -->
-      <path d="M56 53 C41 39, 25 34, 17 38 M56 55 C39 48, 24 48, 16 51 M64 53 C79 39, 95 34, 103 38 M64 55 C81 48, 96 48, 104 51" stroke="#3b0764" stroke-width="1.2" fill="none" opacity="0.72" />
-
-      <!-- White Wing Spots -->
-      <circle cx="19" cy="29" r="2.3" fill="#ffffff" />
-      <circle cx="15" cy="37" r="2" fill="#ffffff" />
-      <circle cx="16" cy="46" r="1.8" fill="#ffffff" />
-      <circle cx="31" cy="90" r="2.1" fill="#ffffff" />
-      <circle cx="38" cy="94" r="1.8" fill="#ffffff" />
-
-      <circle cx="101" cy="29" r="2.3" fill="#ffffff" />
-      <circle cx="105" cy="37" r="2" fill="#ffffff" />
-      <circle cx="104" cy="46" r="1.8" fill="#ffffff" />
-      <circle cx="89" cy="90" r="2.1" fill="#ffffff" />
-      <circle cx="82" cy="94" r="1.8" fill="#ffffff" />
-
-      <!-- Body & Antennae -->
-      <ellipse cx="60" cy="59" rx="3.4" ry="15" fill="#24083b" />
-      <circle cx="60" cy="43" r="3.6" fill="#24083b" />
-      <path d="M58.5 40 C52.5 28, 45 24, 42 25 M61.5 40 C67.5 28, 75 24, 78 25" stroke="#24083b" stroke-width="1.9" stroke-linecap="round" fill="none" />
-      <circle cx="42" cy="25" r="1.8" fill="#f59e0b" />
-      <circle cx="78" cy="25" r="1.8" fill="#f59e0b" />
-    </g>
-  </svg>
-
-  <!-- Ambient Floating Petals Container -->
-  <div class="petals-container" id="petalsContainer"></div>
+  <!-- Painted Watercolor Butterflies & Flowers Canvas -->
+  <canvas id="butterflyCanvas"></canvas>
 
   <!-- Ambient Audio & Host Settings Controls -->
   <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
@@ -202,49 +104,8 @@
     </button>
   </div>
 
-  <!-- Larger Drifting Pink & Violet Butterflies Across Background -->
-  <div class="pointer-events-none fixed top-1/4 left-0 w-full z-0 overflow-hidden h-80">
-    <div class="animate-drift-right absolute top-2 w-32 sm:w-36 h-32 sm:h-36 opacity-90">
-      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat">
-        <use href="#realisticButterflyShape"></use>
-      </svg>
-    </div>
-    <div class="animate-drift-left absolute top-28 w-28 sm:w-32 h-28 sm:h-32 opacity-85" style="animation-delay: -7s;">
-      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat">
-        <use href="#realisticButterflyShape"></use>
-      </svg>
-    </div>
-    <div class="animate-drift-right absolute top-52 w-28 sm:w-32 h-28 sm:h-32 opacity-80" style="animation-duration: 33s; animation-delay: -14s;">
-      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat">
-        <use href="#realisticButterflyShape"></use>
-      </svg>
-    </div>
-  </div>
-
   <!-- HERO SECTION -->
   <header class="relative min-h-screen flex flex-col justify-center items-center text-center px-4 py-16 z-10 overflow-hidden">
-    <!-- Larger Corner Pink & Violet Butterflies -->
-    <div class="absolute top-8 left-4 sm:left-12 w-32 sm:w-44 h-32 sm:h-44 animate-float opacity-95 pointer-events-none">
-      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow-md">
-        <use href="#realisticButterflyShape"></use>
-      </svg>
-    </div>
-    <div class="absolute top-14 right-4 sm:right-12 w-32 sm:w-44 h-32 sm:h-44 animate-float-slow opacity-95 pointer-events-none" style="animation-delay: 1.5s;">
-      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow-md">
-        <use href="#realisticButterflyShape"></use>
-      </svg>
-    </div>
-    <div class="absolute bottom-8 left-6 sm:left-14 w-28 sm:w-36 h-28 sm:h-36 animate-float opacity-90 pointer-events-none" style="animation-delay: 2s;">
-      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow-md">
-        <use href="#realisticButterflyShape"></use>
-      </svg>
-    </div>
-    <div class="absolute bottom-12 right-6 sm:right-14 w-28 sm:w-36 h-28 sm:h-36 animate-float-slow opacity-90 pointer-events-none" style="animation-delay: 0.7s;">
-      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow-md">
-        <use href="#realisticButterflyShape"></use>
-      </svg>
-    </div>
-
     <div class="max-w-4xl mx-auto space-y-6">
       <div class="inline-block animate-bounce">
         <span class="px-6 py-2 rounded-full bg-white/90 text-purple-950 font-bold tracking-widest text-xs sm:text-sm uppercase shadow-sm border border-pink-200">
@@ -254,17 +115,15 @@
 
       <!-- Featured Birthday Portrait Frame -->
       <div class="flex justify-center pt-1">
-        <div class="relative p-2 rounded-full bg-gradient-to-tr from-pink-500 via-purple-400 to-violet-600 shadow-xl">
+        <div id="heroAvatarFrame" class="relative p-2 rounded-full bg-gradient-to-tr from-pink-500 via-purple-400 to-violet-600 shadow-xl">
           <img
+            id="heroAvatarImg"
             src="photo1.jpg"
-            alt="Jiana Athena Reyes in lavender dress and crown"
-            class="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover object-top border-4 border-white shadow-inner"
+            alt="Jiana Athena Reyes"
+            onload="this.style.opacity='1'"
+            onerror="this.parentElement.style.display='none'"
+            class="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover object-top border-4 border-white shadow-inner transition-opacity duration-300"
           >
-          <span class="absolute -bottom-2 -right-2 w-12 h-12">
-            <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow">
-              <use href="#realisticButterflyShape"></use>
-            </svg>
-          </span>
         </div>
       </div>
 
@@ -577,7 +436,213 @@
   </div>
 
   <script>
+    // =========================================================================
+    // REALISTIC PAINTED WATERCOLOR BUTTERFLIES & BLOSSOMS CANVAS
+    // =========================================================================
+    const bCanvas = document.getElementById('butterflyCanvas');
+    const bCtx = bCanvas.getContext('2d');
+
+    function resizeButterflyCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bCanvas.width = window.innerWidth * dpr;
+      bCanvas.height = window.innerHeight * dpr;
+      bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeButterflyCanvas);
+    resizeButterflyCanvas();
+
+    function drawWatercolorButterfly(ctx, x, y, size, flap, angle, palette) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+
+      // Soft ambient watercolor aura behind the butterfly
+      const aura = ctx.createRadialGradient(0, 0, size * 0.08, 0, 0, size * 0.95);
+      aura.addColorStop(0, palette.aura);
+      aura.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.95, 0, Math.PI * 2);
+      ctx.fill();
+
+      const wingScaleX = Math.max(0.28, Math.abs(Math.cos(flap)));
+
+      // Soft drop shadow
+      ctx.save();
+      ctx.translate(size * 0.05, size * 0.12);
+      ctx.scale(wingScaleX, 1);
+      ctx.fillStyle = 'rgba(88, 28, 135, 0.12)';
+      ctx.beginPath();
+      ctx.ellipse(-size * 0.32, -size * 0.05, size * 0.34, size * 0.22, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(size * 0.32, -size * 0.05, size * 0.34, size * 0.22, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      [-1, 1].forEach((side) => {
+        ctx.save();
+        ctx.scale(side * wingScaleX, 1);
+
+        // Forewing watercolor gradient (pink -> magenta -> deep violet)
+        const foreGrad = ctx.createLinearGradient(0, -size * 0.45, size * 0.72, size * 0.15);
+        foreGrad.addColorStop(0, palette.foreLight);
+        foreGrad.addColorStop(0.55, palette.foreMid);
+        foreGrad.addColorStop(1, palette.foreDeep);
+
+        ctx.fillStyle = foreGrad;
+        ctx.strokeStyle = palette.border;
+        ctx.lineWidth = Math.max(2.2, size * 0.028);
+        ctx.lineJoin = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(size * 0.03, -size * 0.06);
+        ctx.bezierCurveTo(size * 0.28, -size * 0.56, size * 0.84, -size * 0.52, size * 0.76, -size * 0.08);
+        ctx.bezierCurveTo(size * 0.70, size * 0.12, size * 0.34, size * 0.10, size * 0.03, size * 0.04);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Hindwing watercolor gradient (lilac/orchid -> violet)
+        const hindGrad = ctx.createLinearGradient(0, size * 0.02, size * 0.56, size * 0.58);
+        hindGrad.addColorStop(0, palette.hindLight);
+        hindGrad.addColorStop(0.65, palette.hindMid);
+        hindGrad.addColorStop(1, palette.hindDeep);
+
+        ctx.fillStyle = hindGrad;
+        ctx.beginPath();
+        ctx.moveTo(size * 0.03, size * 0.04);
+        ctx.bezierCurveTo(size * 0.46, size * 0.06, size * 0.62, size * 0.34, size * 0.42, size * 0.54);
+        ctx.bezierCurveTo(size * 0.22, size * 0.64, size * 0.08, size * 0.36, size * 0.03, size * 0.14);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Delicate wing veins
+        ctx.strokeStyle = 'rgba(59, 7, 100, 0.36)';
+        ctx.lineWidth = Math.max(1, size * 0.011);
+        ctx.beginPath();
+        ctx.moveTo(size * 0.06, -size * 0.04);
+        ctx.quadraticCurveTo(size * 0.36, -size * 0.26, size * 0.62, -size * 0.24);
+        ctx.moveTo(size * 0.06, -size * 0.01);
+        ctx.quadraticCurveTo(size * 0.38, -size * 0.12, size * 0.66, -size * 0.10);
+        ctx.moveTo(size * 0.06, size * 0.08);
+        ctx.quadraticCurveTo(size * 0.28, size * 0.24, size * 0.38, size * 0.44);
+        ctx.stroke();
+
+        // Crisp white spots along outer wing edge
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        const spots = [
+          [size * 0.66, -size * 0.32, size * 0.024],
+          [size * 0.71, -size * 0.21, size * 0.021],
+          [size * 0.68, -size * 0.11, size * 0.018],
+          [size * 0.44, size * 0.44, size * 0.020],
+          [size * 0.33, size * 0.50, size * 0.017]
+        ];
+        spots.forEach(([sx, sy, sr]) => {
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+      });
+
+      // Body & curved antennae
+      ctx.fillStyle = palette.border;
+      ctx.beginPath();
+      ctx.ellipse(0, size * 0.05, size * 0.038, size * 0.21, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(0, -size * 0.18, size * 0.045, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = Math.max(1.6, size * 0.02);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-size * 0.02, -size * 0.21);
+      ctx.quadraticCurveTo(-size * 0.16, -size * 0.42, -size * 0.24, -size * 0.40);
+      ctx.moveTo(size * 0.02, -size * 0.21);
+      ctx.quadraticCurveTo(size * 0.16, -size * 0.42, size * 0.24, -size * 0.40);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawSoftBlossom(ctx, x, y, radius, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      for (let i = 0; i < 5; i++) {
+        ctx.save();
+        ctx.rotate((i * Math.PI * 2) / 5);
+        const grad = ctx.createRadialGradient(0, -radius * 0.45, radius * 0.05, 0, -radius * 0.45, radius * 0.65);
+        grad.addColorStop(0, '#fbcfe8');
+        grad.addColorStop(0.7, '#f472b6');
+        grad.addColorStop(1, 'rgba(244, 114, 182, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(0, -radius * 0.42, radius * 0.34, radius * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const butterflyPalette = {
+      aura: 'rgba(236, 72, 153, 0.16)',
+      foreLight: '#f9a8d4',
+      foreMid: '#ec4899',
+      foreDeep: '#7e22ce',
+      hindLight: '#e879f9',
+      hindMid: '#9333ea',
+      hindDeep: '#4c1d95',
+      border: '#24083b'
+    };
+
+    const butterflies = [
+      { rx: 0.11, ry: 0.18, size: 135, speed: 0.085, phase: 0.2, tilt: -0.25 },
+      { rx: 0.89, ry: 0.22, size: 145, speed: 0.075, phase: 1.7, tilt: 0.25 },
+      { rx: 0.15, ry: 0.78, size: 125, speed: 0.080, phase: 3.1, tilt: -0.18 },
+      { rx: 0.86, ry: 0.76, size: 130, speed: 0.090, phase: 4.5, tilt: 0.20 },
+      { rx: 0.50, ry: 0.12, size: 105, speed: 0.070, phase: 2.3, tilt: 0.05 }
+    ];
+
+    let animTime = 0;
+    function renderButterflyScene() {
+      animTime += 0.035;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      bCtx.clearRect(0, 0, w, h);
+
+      // Subtle painted watercolor blossoms in the corners
+      drawSoftBlossom(bCtx, w * 0.06, h * 0.90, Math.min(w, h) * 0.14, 0.35);
+      drawSoftBlossom(bCtx, w * 0.94, h * 0.88, Math.min(w, h) * 0.13, 0.30);
+      drawSoftBlossom(bCtx, w * 0.92, h * 0.12, Math.min(w, h) * 0.10, 0.25);
+
+      butterflies.forEach((bf, idx) => {
+        const driftX = Math.sin(animTime * bf.speed + bf.phase) * 28;
+        const driftY = Math.cos(animTime * (bf.speed * 1.3) + bf.phase) * 20;
+        const x = bf.rx * w + driftX;
+        const y = bf.ry * h + driftY;
+        const flap = animTime * 2.4 + idx * 1.1;
+        const angle = bf.tilt + Math.sin(animTime * 0.8 + bf.phase) * 0.12;
+        const responsiveSize = w < 640 ? bf.size * 0.72 : bf.size;
+
+        drawWatercolorButterfly(bCtx, x, y, responsiveSize, flap, angle, butterflyPalette);
+      });
+
+      requestAnimationFrame(renderButterflyScene);
+    }
+    renderButterflyScene();
+
+    // =========================================================================
     // PHOTO GALLERY ITEMS (save these 5 images in your repo as photo1.jpg to photo5.jpg)
+    // =========================================================================
     const galleryPhotos = [
       { src: 'photo1.jpg', caption: 'Lavender Princess & Crown ✨' },
       { src: 'photo2.jpg', caption: 'Stage Star Moment 🌸' },
@@ -591,10 +656,11 @@
       if (!grid) return;
       grid.innerHTML = galleryPhotos.map((photo, idx) => `
         <div onclick="openPhotoLightbox(${idx})" class="glass-card rounded-2xl p-2.5 cursor-pointer group hover:-translate-y-1.5 transition-all duration-300">
-          <div class="aspect-[3/4] rounded-xl overflow-hidden bg-purple-100">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden bg-pink-50">
             <img
               src="${photo.src}"
               alt="${photo.caption}"
+              onerror="this.closest('.glass-card').style.display='none'"
               class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
             >
           </div>
@@ -808,19 +874,6 @@
 
     function openHostModal() { document.getElementById('hostModal').classList.remove('hidden'); }
     function closeHostModal() { document.getElementById('hostModal').classList.add('hidden'); }
-
-    // Soft Blossom & Sparkle Floating Effect
-    const petalsContainer = document.getElementById('petalsContainer');
-    const emojis = ['🌸', '🌷', '✨', '💮'];
-    for (let i = 0; i < 16; i++) {
-      const petal = document.createElement('div');
-      petal.className = 'petal';
-      petal.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-      petal.style.left = `${Math.random() * 100}%`;
-      petal.style.animationDuration = `${Math.random() * 6 + 8}s`;
-      petal.style.animationDelay = `${Math.random() * 5}s`;
-      petalsContainer.appendChild(petal);
-    }
 
     let audioCtx = null, isPlaying = false, soundInterval = null;
     function toggleAudio() {
