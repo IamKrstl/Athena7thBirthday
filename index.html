@@ -22,9 +22,9 @@
         extend: {
           colors: {
             'butterfly-pink': '#ec4899',
-            'butterfly-rose': '#f9a8d4',
-            'butterfly-purple': '#9333ea',
-            'butterfly-violet': '#a855f7',
+            'butterfly-rose': '#f472b6',
+            'butterfly-purple': '#7e22ce',
+            'butterfly-violet': '#9333ea',
           },
           fontFamily: {
             pacifico: ['Pacifico', 'cursive'],
@@ -51,7 +51,6 @@
       overflow-x: hidden;
     }
 
-    /* Full-screen luminous pink & purple flying butterflies canvas */
     #butterflyCanvas {
       position: fixed;
       inset: 0;
@@ -61,7 +60,6 @@
       z-index: 1;
     }
 
-    /* Crisp Invitation Glass Card */
     .glass-card {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
@@ -70,7 +68,6 @@
       box-shadow: 0 12px 32px rgba(126, 34, 206, 0.09);
     }
 
-    /* Candle Flame Animation */
     .flame {
       width: 16px;
       height: 26px;
@@ -88,7 +85,7 @@
 </head>
 <body class="relative text-[#3b1d4a] antialiased selection:bg-pink-500 selection:text-white">
 
-  <!-- Flying Pink & Purple Butterflies Canvas -->
+  <!-- Realistic Pink & Purple Flying Butterflies Canvas -->
   <canvas id="butterflyCanvas"></canvas>
 
   <!-- Ambient Audio & Host Settings Controls -->
@@ -437,7 +434,7 @@
 
   <script>
     // =========================================================================
-    // LUMINOUS PINK & PURPLE FLYING BUTTERFLIES CANVAS
+    // MORE REALISTIC PROPORTIONS, DARK WING BORDERS & PERSPECTIVE WING FLAP
     // =========================================================================
     const bCanvas = document.getElementById('butterflyCanvas');
     const bCtx = bCanvas.getContext('2d');
@@ -451,165 +448,138 @@
     window.addEventListener('resize', resizeButterflyCanvas);
     resizeButterflyCanvas();
 
-    function drawLuminousButterfly(ctx, x, y, size, flap, angle, sparklesPhase) {
+    function drawRealisticStyleButterfly(ctx, x, y, size, flap, angle, sparklesPhase) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(angle);
 
-      // Soft pink-purple glow halo
-      const halo = ctx.createRadialGradient(0, 0, size * 0.05, 0, 0, size * 0.88);
-      halo.addColorStop(0, 'rgba(244, 114, 182, 0.22)');
-      halo.addColorStop(0.55, 'rgba(192, 132, 252, 0.12)');
-      halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath();
-      ctx.arc(0, 0, size * 0.88, 0, Math.PI * 2);
-      ctx.fill();
-
-      const wingSpread = Math.max(0.24, Math.abs(Math.cos(flap)));
+      // Perspective wing flap: stays between 0.62 and 1.0 so it never squishes into a narrow oval
+      const flapCos = Math.cos(flap);
+      const wingWidthScale = 0.78 + 0.22 * flapCos;
+      const wingLiftY = -size * 0.05 * flapCos;
 
       [-1, 1].forEach((side) => {
         ctx.save();
-        ctx.scale(side * wingSpread, 1);
+        ctx.translate(0, wingLiftY);
+        ctx.scale(side * wingWidthScale, 1);
 
-        // Luminous Pink -> Rose -> Violet Forewing
-        const foreGrad = ctx.createLinearGradient(0, -size * 0.48, size * 0.78, size * 0.14);
+        // Realistic Forewing (swept apex, curved outer margin, deep pink-to-purple gradient)
+        const foreGrad = ctx.createLinearGradient(0, -size * 0.48, size * 0.85, size * 0.12);
         foreGrad.addColorStop(0, '#fbcfe8');
-        foreGrad.addColorStop(0.35, '#f472b6');
-        foreGrad.addColorStop(0.75, '#e879f9');
-        foreGrad.addColorStop(1, '#9333ea');
+        foreGrad.addColorStop(0.32, '#f472b6');
+        foreGrad.addColorStop(0.68, '#c026d3');
+        foreGrad.addColorStop(1, '#581c87');
 
         ctx.fillStyle = foreGrad;
-        ctx.strokeStyle = '#c026d3';
-        ctx.lineWidth = Math.max(2.2, size * 0.024);
+        ctx.strokeStyle = '#2e1065';
+        ctx.lineWidth = Math.max(2.4, size * 0.026);
         ctx.lineJoin = 'round';
 
         ctx.beginPath();
-        ctx.moveTo(size * 0.03, -size * 0.06);
-        ctx.bezierCurveTo(size * 0.30, -size * 0.58, size * 0.88, -size * 0.54, size * 0.78, -size * 0.06);
-        ctx.bezierCurveTo(size * 0.72, size * 0.14, size * 0.36, size * 0.10, size * 0.03, size * 0.04);
+        ctx.moveTo(size * 0.02, -size * 0.05);
+        ctx.bezierCurveTo(size * 0.28, -size * 0.56, size * 0.88, -size * 0.60, size * 0.86, -size * 0.24);
+        ctx.bezierCurveTo(size * 0.84, size * 0.04, size * 0.44, size * 0.12, size * 0.02, size * 0.04);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Inner soft highlight sheen on forewing
-        const sheenGrad = ctx.createRadialGradient(size * 0.38, -size * 0.22, size * 0.03, size * 0.42, -size * 0.22, size * 0.42);
-        sheenGrad.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
-        sheenGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = sheenGrad;
+        // Dark outer wing band along forewing edge
+        ctx.strokeStyle = 'rgba(36, 8, 59, 0.78)';
+        ctx.lineWidth = Math.max(4, size * 0.045);
         ctx.beginPath();
-        ctx.ellipse(size * 0.42, -size * 0.22, size * 0.32, size * 0.18, -0.25, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(size * 0.84, -size * 0.34);
+        ctx.bezierCurveTo(size * 0.84, -size * 0.02, size * 0.50, size * 0.08, size * 0.14, size * 0.05);
+        ctx.stroke();
 
-        // Scalloped Pink & Purple Hindwing
-        const hindGrad = ctx.createLinearGradient(0, size * 0.02, size * 0.58, size * 0.62);
+        // Realistic Hindwing (rounded lower lobe with rich violet-pink blend)
+        const hindGrad = ctx.createLinearGradient(0, size * 0.02, size * 0.64, size * 0.64);
         hindGrad.addColorStop(0, '#f9a8d4');
-        hindGrad.addColorStop(0.55, '#ec4899');
-        hindGrad.addColorStop(1, '#7e22ce');
+        hindGrad.addColorStop(0.45, '#d946ef');
+        hindGrad.addColorStop(0.85, '#7e22ce');
+        hindGrad.addColorStop(1, '#3b0764');
 
         ctx.fillStyle = hindGrad;
-        ctx.strokeStyle = '#a21caf';
+        ctx.strokeStyle = '#2e1065';
+        ctx.lineWidth = Math.max(2.4, size * 0.026);
+
         ctx.beginPath();
-        ctx.moveTo(size * 0.03, size * 0.04);
-        ctx.bezierCurveTo(size * 0.48, size * 0.06, size * 0.64, size * 0.30, size * 0.52, size * 0.42);
-        ctx.quadraticCurveTo(size * 0.46, size * 0.52, size * 0.36, size * 0.54);
-        ctx.quadraticCurveTo(size * 0.26, size * 0.62, size * 0.18, size * 0.48);
-        ctx.bezierCurveTo(size * 0.09, size * 0.38, size * 0.05, size * 0.22, size * 0.03, size * 0.14);
+        ctx.moveTo(size * 0.02, size * 0.04);
+        ctx.bezierCurveTo(size * 0.44, size * 0.04, size * 0.68, size * 0.26, size * 0.56, size * 0.50);
+        ctx.bezierCurveTo(size * 0.42, size * 0.68, size * 0.14, size * 0.56, size * 0.02, size * 0.16);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
-        // Delicate wing veins
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.lineWidth = Math.max(1, size * 0.011);
+        // Realistic branching wing veins
+        ctx.strokeStyle = 'rgba(46, 16, 101, 0.45)';
+        ctx.lineWidth = Math.max(1.1, size * 0.011);
         ctx.beginPath();
-        ctx.moveTo(size * 0.06, -size * 0.03);
-        ctx.quadraticCurveTo(size * 0.36, -size * 0.28, size * 0.64, -size * 0.24);
-        ctx.moveTo(size * 0.06, 0);
-        ctx.quadraticCurveTo(size * 0.40, -size * 0.12, size * 0.68, -size * 0.09);
-        ctx.moveTo(size * 0.06, size * 0.08);
-        ctx.quadraticCurveTo(size * 0.28, size * 0.25, size * 0.38, size * 0.44);
+        ctx.moveTo(size * 0.04, -size * 0.03);
+        ctx.lineTo(size * 0.74, -size * 0.36);
+        ctx.moveTo(size * 0.04, -size * 0.01);
+        ctx.lineTo(size * 0.78, -size * 0.16);
+        ctx.moveTo(size * 0.04, 0.01);
+        ctx.lineTo(size * 0.64, size * 0.01);
+        ctx.moveTo(size * 0.04, size * 0.06);
+        ctx.lineTo(size * 0.48, size * 0.34);
+        ctx.moveTo(size * 0.04, size * 0.09);
+        ctx.lineTo(size * 0.30, size * 0.52);
         ctx.stroke();
 
-        // Twinkling sparkles & rim dots along wing
-        const tw = 0.6 + 0.4 * Math.sin(sparklesPhase);
-        ctx.fillStyle = `rgba(255, 255, 255, ${0.9 * tw})`;
-        const dots = [
-          [size * 0.68, -size * 0.30, size * 0.025],
-          [size * 0.72, -size * 0.18, size * 0.020],
-          [size * 0.48, -size * 0.34, size * 0.018],
-          [size * 0.34, -size * 0.14, size * 0.016],
-          [size * 0.44, size * 0.42, size * 0.020],
-          [size * 0.28, size * 0.46, size * 0.018]
+        // Crisp white spots along outer border
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        const spots = [
+          [size * 0.78, -size * 0.38, size * 0.022],
+          [size * 0.80, -size * 0.25, size * 0.020],
+          [size * 0.76, -size * 0.13, size * 0.018],
+          [size * 0.52, size * 0.45, size * 0.020],
+          [size * 0.38, size * 0.54, size * 0.018]
         ];
-        dots.forEach(([dx, dy, dr]) => {
+        spots.forEach(([sx, sy, sr]) => {
           ctx.beginPath();
-          ctx.arc(dx, dy, dr, 0, Math.PI * 2);
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
           ctx.fill();
         });
+
+        // Subtle shimmer highlight
+        const tw = 0.55 + 0.45 * Math.sin(sparklesPhase);
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.75 * tw})`;
+        ctx.beginPath();
+        ctx.arc(size * 0.42, -size * 0.24, size * 0.022, 0, Math.PI * 2);
+        ctx.fill();
 
         ctx.restore();
       });
 
-      // Slender Pink-Purple Body & Curly Antennae
-      const bodyGrad = ctx.createLinearGradient(0, -size * 0.22, 0, size * 0.26);
-      bodyGrad.addColorStop(0, '#a855f7');
-      bodyGrad.addColorStop(0.5, '#ec4899');
-      bodyGrad.addColorStop(1, '#7e22ce');
-
-      ctx.fillStyle = bodyGrad;
-      ctx.strokeStyle = '#6b21a8';
-      ctx.lineWidth = Math.max(1.2, size * 0.014);
+      // Slender realistic thorax/abdomen & antennae
+      ctx.fillStyle = '#24083b';
       ctx.beginPath();
-      ctx.ellipse(0, size * 0.04, size * 0.036, size * 0.21, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, size * 0.05, size * 0.032, size * 0.22, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(0, -size * 0.18, size * 0.042, 0, Math.PI * 2);
       ctx.fill();
 
-      // Curly-tipped antennae
-      ctx.strokeStyle = '#9333ea';
-      ctx.lineWidth = Math.max(1.6, size * 0.018);
+      ctx.strokeStyle = '#24083b';
+      ctx.lineWidth = Math.max(1.7, size * 0.018);
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(-size * 0.02, -size * 0.21);
-      ctx.bezierCurveTo(-size * 0.14, -size * 0.44, -size * 0.28, -size * 0.42, -size * 0.24, -size * 0.32);
-      ctx.moveTo(size * 0.02, -size * 0.21);
-      ctx.bezierCurveTo(size * 0.14, -size * 0.44, size * 0.28, -size * 0.42, size * 0.24, -size * 0.32);
+      ctx.moveTo(-size * 0.018, -size * 0.21);
+      ctx.quadraticCurveTo(-size * 0.16, -size * 0.44, -size * 0.25, -size * 0.42);
+      ctx.moveTo(size * 0.018, -size * 0.21);
+      ctx.quadraticCurveTo(size * 0.16, -size * 0.44, size * 0.25, -size * 0.42);
       ctx.stroke();
 
       ctx.restore();
     }
 
-    function drawTinyBlossom(ctx, x, y, r, alpha) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.globalAlpha = alpha;
-      for (let i = 0; i < 5; i++) {
-        ctx.save();
-        ctx.rotate((i * Math.PI * 2) / 5);
-        ctx.fillStyle = i % 2 === 0 ? '#f9a8d4' : '#e879f9';
-        ctx.beginPath();
-        ctx.ellipse(0, -r * 0.45, r * 0.28, r * 0.45, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.14, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Butterflies that smoothly fly and glide across the screen
     const flyingButterflies = [
-      { baseX: 0.14, baseY: 0.22, ampX: 0.08, ampY: 0.09, freqX: 0.22, freqY: 0.31, phase: 0.3, size: 145 },
-      { baseX: 0.84, baseY: 0.24, ampX: 0.09, ampY: 0.08, freqX: 0.19, freqY: 0.27, phase: 1.8, size: 150 },
-      { baseX: 0.52, baseY: 0.14, ampX: 0.16, ampY: 0.06, freqX: 0.16, freqY: 0.29, phase: 3.1, size: 115 },
-      { baseX: 0.18, baseY: 0.74, ampX: 0.09, ampY: 0.08, freqX: 0.21, freqY: 0.25, phase: 4.2, size: 135 },
-      { baseX: 0.82, baseY: 0.76, ampX: 0.08, ampY: 0.09, freqX: 0.18, freqY: 0.28, phase: 5.4, size: 140 }
+      { baseX: 0.13, baseY: 0.22, ampX: 0.08, ampY: 0.09, freqX: 0.22, freqY: 0.31, phase: 0.3, size: 150 },
+      { baseX: 0.85, baseY: 0.24, ampX: 0.09, ampY: 0.08, freqX: 0.19, freqY: 0.27, phase: 1.8, size: 155 },
+      { baseX: 0.52, baseY: 0.13, ampX: 0.15, ampY: 0.06, freqX: 0.16, freqY: 0.29, phase: 3.1, size: 120 },
+      { baseX: 0.17, baseY: 0.74, ampX: 0.09, ampY: 0.08, freqX: 0.21, freqY: 0.25, phase: 4.2, size: 140 },
+      { baseX: 0.83, baseY: 0.76, ampX: 0.08, ampY: 0.09, freqX: 0.18, freqY: 0.28, phase: 5.4, size: 145 }
     ];
 
     let flyTime = 0;
@@ -619,38 +589,22 @@
       const h = window.innerHeight;
       bCtx.clearRect(0, 0, w, h);
 
-      // Gentle decorative pink-violet blossoms near outer edges
-      const blossoms = [
-        [0.07, 0.36, 14], [0.93, 0.42, 13], [0.10, 0.90, 16], [0.90, 0.88, 15]
-      ];
-      blossoms.forEach(([bx, by, br], idx) => {
-        drawTinyBlossom(
-          bCtx,
-          bx * w + Math.sin(flyTime * 0.5 + idx) * 6,
-          by * h + Math.cos(flyTime * 0.5 + idx) * 6,
-          br,
-          0.45
-        );
-      });
-
       flyingButterflies.forEach((bf, idx) => {
         const x = (bf.baseX + Math.sin(flyTime * bf.freqX + bf.phase) * bf.ampX) * w;
         const y = (bf.baseY + Math.sin(flyTime * bf.freqY + bf.phase * 1.4) * bf.ampY) * h;
         const dx = Math.cos(flyTime * bf.freqX + bf.phase) * bf.ampX * bf.freqX;
-        const angle = Math.atan2(dx * 0.65, 1) * 0.55;
-        const flap = flyTime * 2.5 + idx * 1.2;
+        const angle = Math.atan2(dx * 0.6, 1) * 0.5;
+        const flap = flyTime * 2.4 + idx * 1.2;
         const responsiveSize = w < 640 ? bf.size * 0.72 : bf.size;
 
-        drawLuminousButterfly(bCtx, x, y, responsiveSize, flap, angle, flyTime * 2.2 + idx);
+        drawRealisticStyleButterfly(bCtx, x, y, responsiveSize, flap, angle, flyTime * 2.2 + idx);
       });
 
       requestAnimationFrame(animateFlyingButterflies);
     }
     animateFlyingButterflies();
 
-    // =========================================================================
     // PHOTO GALLERY ITEMS (save these 5 images in your repo as photo1.jpg to photo5.jpg)
-    // =========================================================================
     const galleryPhotos = [
       { src: 'photo1.jpg', caption: 'Lavender Princess & Crown ✨' },
       { src: 'photo2.jpg', caption: 'Stage Star Moment 🌸' },
