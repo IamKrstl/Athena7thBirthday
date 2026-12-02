@@ -21,12 +21,11 @@
       theme: {
         extend: {
           colors: {
-            'butterfly-pink': '#f48fb1',
-            'butterfly-rose': '#f8bbd0',
-            'butterfly-purple': '#9575cd',
-            'butterfly-lavender': '#ede7f6',
-            'garden-gold': '#ffe082',
-            'garden-sage': '#b2dfdb',
+            'butterfly-pink': '#ec4899',
+            'butterfly-rose': '#f9a8d4',
+            'butterfly-purple': '#9333ea',
+            'butterfly-lavender': '#e9d5ff',
+            'garden-gold': '#d97706',
           },
           fontFamily: {
             pacifico: ['Pacifico', 'cursive'],
@@ -34,25 +33,30 @@
             quicksand: ['Quicksand', 'sans-serif'],
           },
           animation: {
-            'float': 'float 4.5s ease-in-out infinite',
-            'float-slow': 'float 7.5s ease-in-out infinite',
-            'flutter-left': 'flutterLeft 20s linear infinite',
-            'flutter-right': 'flutterRight 24s linear infinite',
+            'float': 'float 5s ease-in-out infinite',
+            'float-slow': 'float 8s ease-in-out infinite',
+            'wing-beat': 'wingBeat 1.4s ease-in-out infinite',
+            'drift-left': 'driftLeft 24s linear infinite',
+            'drift-right': 'driftRight 28s linear infinite',
           },
           keyframes: {
             float: {
               '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-              '50%': { transform: 'translateY(-14px) rotate(3deg)' },
+              '50%': { transform: 'translateY(-12px) rotate(2.5deg)' },
             },
-            flutterLeft: {
-              '0%': { transform: 'translateX(100vw) translateY(0px)' },
-              '50%': { transform: 'translateX(50vw) translateY(-18px)' },
-              '100%': { transform: 'translateX(-20vw) translateY(0px)' },
+            wingBeat: {
+              '0%, 100%': { transform: 'scaleX(1) rotate(0deg)' },
+              '50%': { transform: 'scaleX(0.84) rotate(-3deg)' },
             },
-            flutterRight: {
+            driftLeft: {
+              '0%': { transform: 'translateX(105vw) translateY(0px)' },
+              '50%': { transform: 'translateX(50vw) translateY(-16px)' },
+              '100%': { transform: 'translateX(-20vw) translateY(8px)' },
+            },
+            driftRight: {
               '0%': { transform: 'translateX(-20vw) translateY(0px)' },
-              '50%': { transform: 'translateX(50vw) translateY(18px)' },
-              '100%': { transform: 'translateX(100vw) translateY(0px)' },
+              '50%': { transform: 'translateX(50vw) translateY(16px)' },
+              '100%': { transform: 'translateX(105vw) translateY(-8px)' },
             }
           }
         }
@@ -63,17 +67,20 @@
   <style>
     body {
       font-family: 'Quicksand', sans-serif;
-      /* Soft, dreamy pastel meadow & twilight lavender gradient + subtle radial glow */
-      background:
-        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(255, 224, 130, 0.35) 0%, transparent 40%),
-        linear-gradient(165deg, #fce4ec 0%, #e1bee7 38%, #d1c4e9 70%, #e0f2f1 100%);
-      color: #3b2f4a;
+      /* Soft watercolor cream, blush pink & orchid purple wash inspired by delicate invitation stationery */
+      background-color: #fff9fb;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(244, 114, 182, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 92% 18%, rgba(168, 85, 247, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 18% 85%, rgba(232, 121, 249, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(251, 113, 133, 0.20) 0%, transparent 40%),
+        linear-gradient(160deg, #fffafc 0%, #fdf2f8 42%, #f5effd 78%, #fdf4ff 100%);
+      color: #3b2548;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Soft Floating Petals & Butterflies */
+    /* Soft Floating Blossoms & Sparkles */
     .petals-container {
       position: fixed;
       top: 0;
@@ -88,34 +95,34 @@
     .petal {
       position: absolute;
       bottom: -50px;
-      font-size: 1.15rem;
-      opacity: 0.65;
-      animation: riseAndFlutter 12s infinite linear;
+      font-size: 1.1rem;
+      opacity: 0.55;
+      animation: riseAndFlutter 13s infinite linear;
     }
 
     @keyframes riseAndFlutter {
       0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.65; }
-      85% { opacity: 0.65; }
-      100% { transform: translateY(-110vh) rotate(320deg); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-110vh) rotate(300deg); opacity: 0; }
     }
 
-    /* Frosted Pastel Glass Card */
+    /* Crisp Invitation Glass Card */
     .glass-card {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 30px rgba(126, 87, 194, 0.12);
+      border: 1.5px solid rgba(244, 114, 182, 0.28);
+      box-shadow: 0 12px 32px rgba(126, 34, 206, 0.08);
     }
 
     /* Candle Flame Animation */
     .flame {
       width: 16px;
       height: 26px;
-      background: linear-gradient(to bottom, #fff 0%, #ffe082 45%, #f48fb1 100%);
+      background: linear-gradient(to bottom, #fff 0%, #fde047 45%, #ec4899 100%);
       border-radius: 50% 50% 35% 35%;
-      box-shadow: 0 0 15px #ffe082, 0 0 28px #f48fb1;
+      box-shadow: 0 0 15px #fde047, 0 0 28px #ec4899;
       animation: flicker 0.12s infinite alternate;
       transform-origin: center bottom;
     }
@@ -125,7 +132,59 @@
     }
   </style>
 </head>
-<body class="relative text-[#3b2f4a] antialiased selection:bg-butterfly-pink selection:text-white">
+<body class="relative text-[#3b2548] antialiased selection:bg-pink-400 selection:text-white">
+
+  <!-- Reusable Realistic Pink & Purple Butterfly SVG Symbol -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="wingPinkPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f9a8d4" />
+        <stop offset="55%" stop-color="#ec4899" />
+        <stop offset="100%" stop-color="#9333ea" />
+      </linearGradient>
+      <linearGradient id="lowerWingPurplePink" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e879f9" />
+        <stop offset="60%" stop-color="#c084fc" />
+        <stop offset="100%" stop-color="#7e22ce" />
+      </linearGradient>
+    </defs>
+
+    <g id="realisticButterflyShape">
+      <!-- Soft Shadow -->
+      <ellipse cx="60" cy="64" rx="38" ry="22" fill="rgba(147, 51, 234, 0.12)" />
+
+      <!-- Left Wings -->
+      <path d="M58 52 C42 22, 10 18, 12 44 C13 58, 34 62, 56 58 Z" fill="url(#wingPinkPurple)" stroke="#2e1065" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M56 58 C34 60, 18 74, 28 90 C36 101, 52 84, 58 64 Z" fill="url(#lowerWingPurplePink)" stroke="#2e1065" stroke-width="2.4" stroke-linejoin="round" />
+
+      <!-- Right Wings -->
+      <path d="M62 52 C78 22, 110 18, 108 44 C107 58, 86 62, 64 58 Z" fill="url(#wingPinkPurple)" stroke="#2e1065" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M64 58 C86 60, 102 74, 92 90 C84 101, 68 84, 62 64 Z" fill="url(#lowerWingPurplePink)" stroke="#2e1065" stroke-width="2.4" stroke-linejoin="round" />
+
+      <!-- Delicate Wing Veins -->
+      <path d="M56 53 C42 40, 26 35, 18 39 M56 55 C40 48, 25 48, 17 51 M64 53 C78 40, 94 35, 102 39 M64 55 C80 48, 95 48, 103 51" stroke="#4c1d95" stroke-width="1.1" fill="none" opacity="0.65" />
+
+      <!-- White Spots Along Outer Border -->
+      <circle cx="20" cy="30" r="2.2" fill="#ffffff" />
+      <circle cx="16" cy="38" r="1.9" fill="#ffffff" />
+      <circle cx="17" cy="46" r="1.7" fill="#ffffff" />
+      <circle cx="32" cy="88" r="2" fill="#ffffff" />
+      <circle cx="39" cy="92" r="1.7" fill="#ffffff" />
+
+      <circle cx="100" cy="30" r="2.2" fill="#ffffff" />
+      <circle cx="104" cy="38" r="1.9" fill="#ffffff" />
+      <circle cx="103" cy="46" r="1.7" fill="#ffffff" />
+      <circle cx="88" cy="88" r="2" fill="#ffffff" />
+      <circle cx="81" cy="92" r="1.7" fill="#ffffff" />
+
+      <!-- Body & Antennae -->
+      <ellipse cx="60" cy="59" rx="3.2" ry="15" fill="#2e1065" />
+      <circle cx="60" cy="43" r="3.5" fill="#2e1065" />
+      <path d="M58.5 40 C53 29, 46 25, 43 26 M61.5 40 C67 29, 74 25, 77 26" stroke="#2e1065" stroke-width="1.8" stroke-linecap="round" fill="none" />
+      <circle cx="43" cy="26" r="1.8" fill="#d97706" />
+      <circle cx="77" cy="26" r="1.8" fill="#d97706" />
+    </g>
+  </svg>
 
   <!-- Ambient Floating Petals Container -->
   <div class="petals-container" id="petalsContainer"></div>
@@ -143,49 +202,82 @@
     </button>
   </div>
 
-  <!-- Animated Fluttering Butterflies Backdrop -->
-  <div class="pointer-events-none fixed top-1/4 left-0 w-full z-0 overflow-hidden h-64">
-    <div class="animate-flutter-right absolute top-4 text-3xl opacity-65">🦋</div>
-    <div class="animate-flutter-left absolute top-24 text-2xl opacity-60">🌸 🦋</div>
-    <div class="animate-flutter-right absolute top-44 text-3xl opacity-65" style="animation-duration: 26s;">🦋 ✨</div>
+  <!-- Drifting Pink & Purple Butterflies Across Background -->
+  <div class="pointer-events-none fixed top-1/4 left-0 w-full z-0 overflow-hidden h-72">
+    <div class="animate-drift-right absolute top-2 w-24 h-24 opacity-85">
+      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat">
+        <use href="#realisticButterflyShape"></use>
+      </svg>
+    </div>
+    <div class="animate-drift-left absolute top-28 w-20 h-20 opacity-75" style="animation-delay: -6s;">
+      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat">
+        <use href="#realisticButterflyShape"></use>
+      </svg>
+    </div>
+    <div class="animate-drift-right absolute top-48 w-20 h-20 opacity-70" style="animation-duration: 32s; animation-delay: -12s;">
+      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat">
+        <use href="#realisticButterflyShape"></use>
+      </svg>
+    </div>
   </div>
 
   <!-- HERO SECTION -->
   <header class="relative min-h-screen flex flex-col justify-center items-center text-center px-4 py-16 z-10 overflow-hidden">
-    <div class="absolute top-10 left-8 sm:left-14 text-5xl sm:text-6xl animate-float opacity-75 pointer-events-none">🦋</div>
-    <div class="absolute top-20 right-8 sm:right-14 text-5xl sm:text-6xl animate-float-slow opacity-75 pointer-events-none" style="animation-delay: 1.5s;">🌸</div>
-    <div class="absolute bottom-12 left-10 text-4xl sm:text-5xl animate-float opacity-75 pointer-events-none" style="animation-delay: 2s;">🌷</div>
-    <div class="absolute bottom-16 right-10 text-4xl sm:text-5xl animate-float-slow opacity-75 pointer-events-none" style="animation-delay: 0.5s;">✨</div>
+    <!-- Corner Butterflies & Blossoms -->
+    <div class="absolute top-10 left-6 sm:left-14 w-24 sm:w-32 h-24 sm:h-32 animate-float opacity-90 pointer-events-none">
+      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow-md">
+        <use href="#realisticButterflyShape"></use>
+      </svg>
+    </div>
+    <div class="absolute top-16 right-6 sm:right-14 w-24 sm:w-32 h-24 sm:h-32 animate-float-slow opacity-90 pointer-events-none" style="animation-delay: 1.5s;">
+      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow-md">
+        <use href="#realisticButterflyShape"></use>
+      </svg>
+    </div>
+    <div class="absolute bottom-10 left-8 sm:left-16 w-20 sm:w-28 h-20 sm:h-28 animate-float opacity-85 pointer-events-none" style="animation-delay: 2s;">
+      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow-md">
+        <use href="#realisticButterflyShape"></use>
+      </svg>
+    </div>
+    <div class="absolute bottom-14 right-8 sm:right-16 w-20 sm:w-28 h-20 sm:h-28 animate-float-slow opacity-85 pointer-events-none" style="animation-delay: 0.7s;">
+      <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow-md">
+        <use href="#realisticButterflyShape"></use>
+      </svg>
+    </div>
 
     <div class="max-w-4xl mx-auto space-y-6">
       <div class="inline-block animate-bounce">
-        <span class="px-6 py-2 rounded-full bg-white/85 text-purple-800 font-bold tracking-widest text-xs sm:text-sm uppercase shadow-md border border-pink-200">
+        <span class="px-6 py-2 rounded-full bg-white/90 text-purple-900 font-bold tracking-widest text-xs sm:text-sm uppercase shadow-sm border border-pink-200">
           ✨ You Are Joyfully Invited ✨
         </span>
       </div>
 
       <!-- Featured Birthday Portrait Frame -->
       <div class="flex justify-center pt-1">
-        <div class="relative p-2 rounded-full bg-gradient-to-tr from-pink-300 via-purple-200 to-amber-200 shadow-xl">
+        <div class="relative p-2 rounded-full bg-gradient-to-tr from-pink-400 via-purple-300 to-amber-200 shadow-xl">
           <img
             src="photo1.jpg"
             alt="Jiana Athena Reyes in lavender dress and crown"
             class="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover object-top border-4 border-white shadow-inner"
           >
-          <span class="absolute -bottom-1 -right-1 text-3xl drop-shadow">🦋</span>
+          <span class="absolute -bottom-2 -right-2 w-11 h-11">
+            <svg viewBox="0 0 120 110" class="w-full h-full animate-wing-beat drop-shadow">
+              <use href="#realisticButterflyShape"></use>
+            </svg>
+          </span>
         </div>
       </div>
 
       <div class="space-y-2">
-        <h2 class="font-pacifico text-purple-800 text-2xl sm:text-4xl drop-shadow-sm">Enchanted Butterfly Garden</h2>
-        <h1 class="font-fredoka text-5xl sm:text-7xl md:text-8xl font-bold text-purple-950 tracking-wide drop-shadow-[0_2px_10px_rgba(255,255,255,0.8)]">
+        <h2 class="font-pacifico text-pink-600 text-2xl sm:text-4xl drop-shadow-sm">Enchanted Butterfly Garden</h2>
+        <h1 class="font-fredoka text-5xl sm:text-7xl md:text-8xl font-bold text-purple-950 tracking-wide drop-shadow-[0_2px_10px_rgba(255,255,255,0.85)]">
           Jiana Athena Reyes<br>
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-600 to-amber-500">Turns 7!</span>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-600 to-amber-600">Turns 7!</span>
         </h1>
       </div>
 
       <p class="text-lg sm:text-2xl text-purple-900/90 font-medium max-w-2xl mx-auto font-fredoka">
-        Spread your wings and flutter into a soft, dreamy garden filled with flowers, fairy sparkles, and sweet birthday wishes! 🦋🌸✨
+        Spread your wings and flutter into a pink and purple garden filled with blossoms, fairy sparkles, and sweet birthday wishes! 🌸✨
       </p>
 
       <!-- COUNTDOWN TIMER CONTAINER -->
@@ -193,15 +285,15 @@
         <h3 class="text-purple-900/80 text-xs font-bold uppercase tracking-widest mb-4">The Magic Begins In</h3>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-lg mx-auto">
           <div class="glass-card rounded-2xl p-3 sm:p-4 text-center hover:scale-105 transition-all">
-            <span id="days" class="block font-fredoka text-3xl sm:text-4xl font-bold text-purple-900">00</span>
+            <span id="days" class="block font-fredoka text-3xl sm:text-4xl font-bold text-purple-950">00</span>
             <span class="text-xs uppercase font-bold text-purple-700/75">Days</span>
           </div>
           <div class="glass-card rounded-2xl p-3 sm:p-4 text-center hover:scale-105 transition-all">
-            <span id="hours" class="block font-fredoka text-3xl sm:text-4xl font-bold text-purple-900">00</span>
+            <span id="hours" class="block font-fredoka text-3xl sm:text-4xl font-bold text-purple-950">00</span>
             <span class="text-xs uppercase font-bold text-purple-700/75">Hours</span>
           </div>
           <div class="glass-card rounded-2xl p-3 sm:p-4 text-center hover:scale-105 transition-all">
-            <span id="minutes" class="block font-fredoka text-3xl sm:text-4xl font-bold text-purple-900">00</span>
+            <span id="minutes" class="block font-fredoka text-3xl sm:text-4xl font-bold text-purple-950">00</span>
             <span class="text-xs uppercase font-bold text-purple-700/75">Minutes</span>
           </div>
           <div class="glass-card rounded-2xl p-3 sm:p-4 text-center hover:scale-105 transition-all">
@@ -213,10 +305,10 @@
 
       <!-- Quick Actions -->
       <div class="pt-6 flex flex-wrap justify-center gap-4">
-        <a href="#rsvp" class="px-8 py-4 rounded-full bg-gradient-to-r from-pink-400 to-purple-500 text-white font-fredoka font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all border-2 border-white flex items-center gap-2">
+        <a href="#rsvp" class="px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-fredoka font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all border-2 border-white flex items-center gap-2">
           <i class="fas fa-paper-plane"></i> Send RSVP
         </a>
-        <button onclick="openWishModal()" class="px-8 py-4 rounded-full bg-white/90 text-purple-900 font-fredoka font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all border-2 border-purple-200 flex items-center gap-2">
+        <button onclick="openWishModal()" class="px-8 py-4 rounded-full bg-white/95 text-purple-950 font-fredoka font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all border-2 border-pink-200 flex items-center gap-2">
           <i class="fas fa-pen-fancy text-pink-500"></i> Write Wish for Athena
         </button>
       </div>
@@ -226,8 +318,8 @@
   <!-- EVENT DETAILS BAR (TBA NOTICES) -->
   <section class="relative z-20 px-4 -mt-6">
     <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-8 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-      <div class="flex flex-col items-center p-4 rounded-2xl bg-pink-50/80 border border-pink-100">
-        <div class="w-12 h-12 rounded-full bg-pink-400 text-white flex items-center justify-center text-xl mb-2 shadow-sm">
+      <div class="flex flex-col items-center p-4 rounded-2xl bg-pink-50/90 border border-pink-100">
+        <div class="w-12 h-12 rounded-full bg-pink-500 text-white flex items-center justify-center text-xl mb-2 shadow-sm">
           <i class="fas fa-calendar-alt"></i>
         </div>
         <h4 class="font-fredoka font-bold text-purple-950 text-lg">Date</h4>
@@ -235,8 +327,8 @@
         <span class="text-xs text-purple-700/70 font-semibold">Mark your calendar! 🗓️</span>
       </div>
 
-      <div class="flex flex-col items-center p-4 rounded-2xl bg-purple-50/80 border border-purple-100">
-        <div class="w-12 h-12 rounded-full bg-purple-400 text-white flex items-center justify-center text-xl mb-2 shadow-sm">
+      <div class="flex flex-col items-center p-4 rounded-2xl bg-purple-50/90 border border-purple-100">
+        <div class="w-12 h-12 rounded-full bg-purple-600 text-white flex items-center justify-center text-xl mb-2 shadow-sm">
           <i class="fas fa-clock"></i>
         </div>
         <h4 class="font-fredoka font-bold text-purple-950 text-lg">Time</h4>
@@ -244,13 +336,13 @@
         <span class="inline-block px-3 py-1 mt-1 rounded-full bg-purple-200/80 text-purple-900 text-xs font-bold">TBA (Will Update Soon)</span>
       </div>
 
-      <div class="flex flex-col items-center p-4 rounded-2xl bg-amber-50/80 border border-amber-100">
-        <div class="w-12 h-12 rounded-full bg-amber-400 text-white flex items-center justify-center text-xl mb-2 shadow-sm">
+      <div class="flex flex-col items-center p-4 rounded-2xl bg-fuchsia-50/90 border border-fuchsia-100">
+        <div class="w-12 h-12 rounded-full bg-fuchsia-500 text-white flex items-center justify-center text-xl mb-2 shadow-sm">
           <i class="fas fa-map-marker-alt"></i>
         </div>
         <h4 class="font-fredoka font-bold text-purple-950 text-lg">Venue Location</h4>
-        <p class="font-bold text-purple-950 text-lg">To Be Announced</p>
-        <span class="inline-block px-3 py-1 mt-1 rounded-full bg-amber-200/80 text-amber-900 text-xs font-bold">TBA (Enchanted Garden 🦋)</span>
+        <p class="font-bold text-purple-900 text-lg">To Be Announced</p>
+        <span class="inline-block px-3 py-1 mt-1 rounded-full bg-fuchsia-200/80 text-purple-950 text-xs font-bold">TBA (Enchanted Garden 🌸)</span>
       </div>
     </div>
   </section>
@@ -258,7 +350,7 @@
   <!-- BIRTHDAY GALLERY SECTION -->
   <section id="gallery" class="relative z-10 pt-20 pb-8 px-4 max-w-6xl mx-auto">
     <div class="text-center mb-10">
-      <span class="text-purple-800 uppercase tracking-widest font-bold text-xs bg-white/70 px-4 py-1 rounded-full">Sweet Moments</span>
+      <span class="text-purple-900 uppercase tracking-widest font-bold text-xs bg-white/85 px-4 py-1 rounded-full border border-pink-200">Sweet Moments</span>
       <h2 class="font-fredoka text-3xl sm:text-5xl font-bold text-purple-950 mt-3">
         Little Butterfly Spotlight ✨
       </h2>
@@ -273,7 +365,7 @@
   <!-- INTERACTIVE 7 MAGICAL TRADITIONS -->
   <section id="treasures" class="relative z-10 py-16 px-4 max-w-6xl mx-auto">
     <div class="text-center mb-12">
-      <span class="text-purple-800 uppercase tracking-widest font-bold text-xs bg-white/70 px-4 py-1 rounded-full">Celebratory Traditions</span>
+      <span class="text-purple-900 uppercase tracking-widest font-bold text-xs bg-white/85 px-4 py-1 rounded-full border border-pink-200">Celebratory Traditions</span>
       <h2 class="font-fredoka text-4xl sm:text-5xl font-bold text-purple-950 mt-3">
         7 Magical Traditions
       </h2>
@@ -282,16 +374,16 @@
       </p>
 
       <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mt-8" id="treasureTabs">
-        <button onclick="switchTab('roses')" id="tab-roses" class="treasure-tab active px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-pink-400 text-white shadow-md border-2 border-white">
+        <button onclick="switchTab('roses')" id="tab-roses" class="treasure-tab active px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-pink-500 text-white shadow-md border-2 border-white">
           🌹 7 Roses
         </button>
-        <button onclick="switchTab('candles')" id="tab-candles" class="treasure-tab px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-white/75 text-purple-900 hover:bg-white border-2 border-transparent">
+        <button onclick="switchTab('candles')" id="tab-candles" class="treasure-tab px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-white/85 text-purple-950 hover:bg-white border-2 border-transparent">
           🕯️ 7 Candles
         </button>
-        <button onclick="switchTab('treasures')" id="tab-treasures" class="treasure-tab px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-white/75 text-purple-900 hover:bg-white border-2 border-transparent">
+        <button onclick="switchTab('treasures')" id="tab-treasures" class="treasure-tab px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-white/85 text-purple-950 hover:bg-white border-2 border-transparent">
           🎁 7 Treasures
         </button>
-        <button onclick="switchTab('shoes')" id="tab-shoes" class="treasure-tab px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-white/75 text-purple-900 hover:bg-white border-2 border-transparent">
+        <button onclick="switchTab('shoes')" id="tab-shoes" class="treasure-tab px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-white/85 text-purple-950 hover:bg-white border-2 border-transparent">
           👠 7 Shoes
         </button>
       </div>
@@ -337,18 +429,18 @@
       <form id="rsvpForm" action="https://formspree.io/f/xqpparod" method="POST" class="space-y-5">
         <div>
           <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Your Full Name *</label>
-          <input type="text" name="Guest Name" id="guestName" required placeholder="e.g. Raymond Reyes" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all">
+          <input type="text" name="Guest Name" id="guestName" required placeholder="e.g. Raymond Reyes" class="w-full px-4 py-3 rounded-xl bg-white/95 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Contact Phone / Email *</label>
-            <input type="text" name="Contact Info" id="guestContact" required placeholder="0912 345 6789 or email@domain.com" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all">
+            <input type="text" name="Contact Info" id="guestContact" required placeholder="0912 345 6789 or email@domain.com" class="w-full px-4 py-3 rounded-xl bg-white/95 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all">
           </div>
 
           <div>
             <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Will You Attend? *</label>
-            <select name="Attendance Status" id="attendanceStatus" required class="w-full px-4 py-3 rounded-xl bg-white/90 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all">
+            <select name="Attendance Status" id="attendanceStatus" required class="w-full px-4 py-3 rounded-xl bg-white/95 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all">
               <option value="Joyfully Attending">Joyfully Attending 🎉</option>
               <option value="Regretfully Declining">Regretfully Declining 💔</option>
             </select>
@@ -357,21 +449,21 @@
 
         <div>
           <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Number of Guests (Including Yourself)</label>
-          <input type="number" name="Guest Count" id="guestCount" min="1" max="10" value="1" class="w-full px-4 py-3 rounded-xl bg-white/90 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all">
+          <input type="number" name="Guest Count" id="guestCount" min="1" max="10" value="1" class="w-full px-4 py-3 rounded-xl bg-white/95 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all">
         </div>
 
         <div>
           <label class="block text-xs font-bold text-purple-900 uppercase mb-1">Birthday Message for Jiana Athena</label>
-          <textarea name="Special Message" id="guestWish" rows="3" placeholder="Write a sweet message for Jiana..." class="w-full px-4 py-3 rounded-xl bg-white/90 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all"></textarea>
+          <textarea name="Special Message" id="guestWish" rows="3" placeholder="Write a sweet message for Jiana..." class="w-full px-4 py-3 rounded-xl bg-white/95 border border-purple-200 focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm transition-all"></textarea>
         </div>
 
-        <button type="submit" id="submitRsvpBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-pink-400 via-purple-500 to-amber-400 text-white font-fredoka font-bold text-lg shadow-md hover:shadow-xl hover:scale-[1.01] active:scale-95 transition-all">
+        <button type="submit" id="submitRsvpBtn" class="w-full py-4 rounded-xl bg-gradient-to-r from-pink-500 via-purple-600 to-fuchsia-500 text-white font-fredoka font-bold text-lg shadow-md hover:shadow-xl hover:scale-[1.01] active:scale-95 transition-all">
           ✨ Submit RSVP ✨
         </button>
       </form>
 
       <div id="rsvpSuccessMsg" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-center space-y-2 animate-bounce">
-        <div class="text-4xl">🦋🎉</div>
+        <div class="text-4xl">🌸🎉</div>
         <h4 class="font-fredoka text-xl font-bold text-emerald-800">Thank You! RSVP Submitted Successfully!</h4>
         <p class="text-emerald-700 text-sm">Your response has been sent to the host via Formspree. We can't wait to celebrate with you!</p>
       </div>
@@ -383,14 +475,14 @@
   <section class="relative z-10 py-16 px-4 max-w-5xl mx-auto">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10 text-center sm:text-left">
       <div>
-        <span class="text-purple-800 font-bold text-xs uppercase tracking-widest bg-white/70 px-4 py-1 rounded-full">Love & Blessings</span>
+        <span class="text-purple-900 font-bold text-xs uppercase tracking-widest bg-white/85 px-4 py-1 rounded-full border border-pink-200">Love & Blessings</span>
         <h2 class="font-fredoka text-4xl sm:text-5xl font-bold text-purple-950 mt-3">
           Butterfly Wishbook Wall 💌
         </h2>
         <p class="text-purple-900/80 text-sm mt-1">Read sweet wishes left by family and friends for Athena!</p>
       </div>
 
-      <button onclick="openWishModal()" class="px-6 py-3 rounded-full bg-gradient-to-r from-pink-400 to-purple-500 text-white font-fredoka font-bold text-sm shadow-md hover:scale-105 active:scale-95 transition-all border-2 border-white flex items-center gap-2 shrink-0">
+      <button onclick="openWishModal()" class="px-6 py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-fredoka font-bold text-sm shadow-md hover:scale-105 active:scale-95 transition-all border-2 border-white flex items-center gap-2 shrink-0">
         <i class="fas fa-plus-circle"></i> Add Your Wish
       </button>
     </div>
@@ -416,7 +508,7 @@
         <i class="fas fa-times"></i>
       </button>
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-full bg-pink-400 text-white flex items-center justify-center text-lg font-bold" id="editModalIcon">🌹</div>
+        <div class="w-10 h-10 rounded-full bg-pink-500 text-white flex items-center justify-center text-lg font-bold" id="editModalIcon">🌹</div>
         <div>
           <h4 class="font-fredoka font-bold text-lg text-purple-950" id="editModalTitle">Edit Wish</h4>
           <p class="text-xs text-pink-600 font-semibold" id="editModalCategory">7 Roses Category</p>
@@ -433,7 +525,7 @@
         </div>
         <div class="flex justify-end gap-3 pt-2">
           <button onclick="closeEditModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">Cancel</button>
-          <button onclick="saveParticipantMessage()" class="px-5 py-2.5 rounded-xl bg-pink-400 text-white font-bold text-xs shadow-sm flex items-center gap-1.5"><i class="fas fa-save"></i> Save</button>
+          <button onclick="saveParticipantMessage()" class="px-5 py-2.5 rounded-xl bg-pink-500 text-white font-bold text-xs shadow-sm flex items-center gap-1.5"><i class="fas fa-save"></i> Save</button>
         </div>
       </div>
     </div>
@@ -443,16 +535,16 @@
     <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
       <button onclick="closeWishModal()" class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 text-xl"><i class="fas fa-times"></i></button>
       <div class="flex items-center gap-3 mb-4">
-        <div class="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center text-lg font-bold">💌</div>
+        <div class="w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center text-lg font-bold">💌</div>
         <div>
           <h4 class="font-fredoka font-bold text-lg text-purple-950">Write a Birthday Wish</h4>
-          <p class="text-xs text-purple-700 font-semibold">Leave a sweet note for Jiana Athena 🦋</p>
+          <p class="text-xs text-purple-700 font-semibold">Leave a sweet note for Jiana Athena 🌸</p>
         </div>
       </div>
       <form onsubmit="saveNewWish(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Name *</label>
-          <input type="text" id="wishAuthor" required placeholder="e.g. Uncle Raymond" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:ring-2 focus:ring-purple-400 text-sm">
+          <input type="text" id="wishAuthor" required placeholder="e.g. Raymond Reyes" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 focus:ring-2 focus:ring-purple-400 text-sm">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Relationship / Title</label>
@@ -464,7 +556,7 @@
         </div>
         <div class="flex justify-end gap-3 pt-2">
           <button type="button" onclick="closeWishModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-purple-500 text-white font-bold text-xs shadow-sm flex items-center gap-1.5"><i class="fas fa-paper-plane"></i> Post Wish</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white font-bold text-xs shadow-sm flex items-center gap-1.5"><i class="fas fa-paper-plane"></i> Post Wish</button>
         </div>
       </form>
     </div>
@@ -474,7 +566,7 @@
     <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl relative max-h-[85vh] overflow-y-auto">
       <button onclick="closeHostModal()" class="absolute top-4 right-4 text-slate-500 hover:text-slate-800 text-xl"><i class="fas fa-times"></i></button>
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center text-lg font-bold">📋</div>
+        <div class="w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center text-lg font-bold">📋</div>
         <div>
           <h4 class="font-fredoka font-bold text-xl text-purple-950">RSVP Guest Responses</h4>
           <p class="text-xs text-purple-700 font-semibold">Formspree Integration Active</p>
@@ -489,7 +581,7 @@
     const galleryPhotos = [
       { src: 'photo1.jpg', caption: 'Lavender Princess & Crown ✨' },
       { src: 'photo2.jpg', caption: 'Stage Star Moment 🌸' },
-      { src: 'photo3.jpg', caption: 'Sweet Pink & Smile 🦋' },
+      { src: 'photo3.jpg', caption: 'Sweet Pink & Smile 💜' },
       { src: 'photo4.jpg', caption: 'Orchid Bloom & Sparkle 🌷' },
       { src: 'photo5.jpg', caption: 'Pastel Sky Beauty 💫' }
     ];
@@ -569,9 +661,9 @@
               <span class="text-2xl">${iconEmoji}</span>
             </div>
             <h4 class="font-fredoka font-bold text-purple-950 text-base">${item.name}</h4>
-            <p class="text-slate-600 text-xs mt-2 italic font-quicksand bg-white/60 p-3 rounded-xl border border-purple-100">"${item.wish}"</p>
+            <p class="text-slate-600 text-xs mt-2 italic font-quicksand bg-white/65 p-3 rounded-xl border border-purple-100">"${item.wish}"</p>
           </div>
-          <button onclick="openEditModal('${categoryName}', '${item.id}')" class="mt-4 py-2 px-3 rounded-xl bg-purple-100 text-purple-900 hover:bg-purple-500 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-1">
+          <button onclick="openEditModal('${categoryName}', '${item.id}')" class="mt-4 py-2 px-3 rounded-xl bg-purple-100 text-purple-950 hover:bg-purple-600 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-1">
             <i class="fas fa-edit"></i> Edit Wish
           </button>
         </div>
@@ -587,10 +679,10 @@
     refreshAll7s();
 
     function switchTab(tabName) {
-      document.querySelectorAll('.treasure-tab').forEach(b => b.className = "treasure-tab px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-white/75 text-purple-900 hover:bg-white border-2 border-transparent");
+      document.querySelectorAll('.treasure-tab').forEach(b => b.className = "treasure-tab px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-white/85 text-purple-950 hover:bg-white border-2 border-transparent");
       document.querySelectorAll('.treasure-content').forEach(c => c.classList.add('hidden'));
       const activeBtn = document.getElementById(`tab-${tabName}`);
-      if (activeBtn) activeBtn.className = "treasure-tab active px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-pink-400 text-white shadow-md border-2 border-white";
+      if (activeBtn) activeBtn.className = "treasure-tab active px-5 py-3 rounded-full font-fredoka font-bold text-xs sm:text-sm transition-all bg-pink-500 text-white shadow-md border-2 border-white";
       document.getElementById(`content-${tabName}`).classList.remove('hidden');
     }
 
@@ -660,7 +752,7 @@
       grid.innerHTML = wishes.map(w => `
         <div class="glass-card rounded-2xl p-5 hover:scale-[1.02] transition-all">
           <div class="flex items-center gap-3 mb-3">
-            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-400 to-purple-500 text-white font-bold flex items-center justify-center text-sm shadow-sm">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">
               ${w.author.charAt(0)}
             </div>
             <div>
@@ -717,15 +809,15 @@
     function openHostModal() { document.getElementById('hostModal').classList.remove('hidden'); }
     function closeHostModal() { document.getElementById('hostModal').classList.add('hidden'); }
 
-    // Soft Pastel Petal & Butterfly Floating Effect
+    // Soft Blossom & Sparkle Floating Effect
     const petalsContainer = document.getElementById('petalsContainer');
-    const emojis = ['🌸', '🦋', '🌷', '✨'];
-    for (let i = 0; i < 18; i++) {
+    const emojis = ['🌸', '🌷', '✨', '💮'];
+    for (let i = 0; i < 16; i++) {
       const petal = document.createElement('div');
       petal.className = 'petal';
       petal.innerText = emojis[Math.floor(Math.random() * emojis.length)];
       petal.style.left = `${Math.random() * 100}%`;
-      petal.style.animationDuration = `${Math.random() * 6 + 7}s`;
+      petal.style.animationDuration = `${Math.random() * 6 + 8}s`;
       petal.style.animationDelay = `${Math.random() * 5}s`;
       petalsContainer.appendChild(petal);
     }
